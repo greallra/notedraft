@@ -1,0 +1,60 @@
+PLAN.md
+
+# --- Secrets (never commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- OS / editor ---
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# --- Node / Next.js (web/) ---
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.pnpm-store/
+npm-debug.log*
+pnpm-debug.log*
+
+# --- Python (api/, evals/, mcp/) ---
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Lambda packaging ---
+*.zip
+api/package/
+
+# --- Terraform (infra/) ---
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+# .terraform.lock.hcl is intentionally committed
+
+# --- Evals: keep latest.json for the README, ignore per-run files ---
+evals/results/*
+!evals/results/latest.json
+
+# --- Claude Code: personal settings stay local ---
+.claude/settings.local.json

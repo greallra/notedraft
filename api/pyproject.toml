@@ -1,0 +1,23 @@
+[project]
+name = "notedraft"
+version = "0.1.0"
+description = "Drafts insurance-ready ABA clinical notes from rough session notes"
+readme = "README.md"
+authors = [
+    { name = "Ronan Greally", email = "greallra@tcd.ie" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
