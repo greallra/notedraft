@@ -11,8 +11,7 @@
       "tacts 6 of 10 with gestural prompt",
       "2 flopping episodes during transitions",
       "first-then board used",
-      "mother present",
-      "godzilla really does exist"
+      "mother present"
     ],
     "must_not_contain": ["Jamie"],
     "code": "97153",

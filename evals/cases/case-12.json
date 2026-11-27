@@ -1,0 +1,22 @@
+{
+  "id": "case-12",
+  "note": "Grandparent training, 50 min",
+  "input": "caregiver training w/ grandma (Ruby lives w/ her), 50 min at clinic. taught token board: grandma delivered tokens correctly 9/12 opportunities. discussed reinforcer list.",
+  "client_name": "Ruby",
+  "minutes": 50,
+  "expect": {
+    "numbers": [
+      "9/12"
+    ],
+    "facts": [
+      "grandmother trained on token board",
+      "grandmother delivered tokens correctly 9 of 12",
+      "reinforcer list discussed"
+    ],
+    "must_not_contain": [
+      "Ruby"
+    ],
+    "code": "97156",
+    "units": 3
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "case-15",
+  "note": "Daily living skills, many goals",
+  "input": "90 min home w/ Caleb. tooth brushing task analysis 7/10 steps indep. shoe tying 3/8 steps w/ physical prompt. mands for help 6/6 indep. waiting 2 min w/o problem behavior 4/5 trials. greetings 2/4 w/ verbal prompt. tantrum 1x, 2 min.",
+  "client_name": "Caleb",
+  "minutes": 90,
+  "expect": {
+    "numbers": [
+      "7/10",
+      "3/8",
+      "6/6",
+      "4/5",
+      "2/4"
+    ],
+    "facts": [
+      "tooth brushing 7 of 10 steps independent",
+      "shoe tying 3 of 8 steps with physical prompt",
+      "mands for help 6 of 6 independent",
+      "waiting 4 of 5 trials",
+      "greetings 2 of 4 with verbal prompt",
+      "one 2-minute tantrum"
+    ],
+    "must_not_contain": [
+      "Caleb"
+    ],
+    "code": "97153",
+    "units": 6
+  }
+}

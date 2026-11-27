@@ -49,7 +49,9 @@ prompts, causes, diagnoses or caregiver reports is unsupported.
 2. missing_facts: from the list of expected facts, list the ones the note does not cover. Same meaning in different \
 words counts as covered.
 
-Placeholders like [CLIENT] and [DATE_1] are fine. Return empty lists when there is nothing to report."""
+Ignore the billing section and the warnings: billing is calculated by code from the session length on the form, \
+which you are not shown, and it is checked separately. Placeholders like [CLIENT] and [DATE_1] are fine. Return \
+empty lists when there is nothing to report."""
 
 
 @cache  # one client for the whole run, created on first use (not at import, so loading the file needs no API key)

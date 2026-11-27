@@ -1,0 +1,22 @@
+{
+  "id": "case-13",
+  "note": "Initial assessment",
+  "input": "initial assessment w/ Harper, 120 min at clinic. completed VB-MAPP: level 1 milestones mostly met, level 2 partial. parent interview re: screaming during transitions. observed 20 min free play. next: write treatment plan + goals.",
+  "client_name": "Harper",
+  "minutes": 120,
+  "expect": {
+    "numbers": [],
+    "facts": [
+      "VB-MAPP completed",
+      "level 1 mostly met, level 2 partial",
+      "parent interview about screaming during transitions",
+      "20 minutes of free play observed",
+      "treatment plan to be written"
+    ],
+    "must_not_contain": [
+      "Harper"
+    ],
+    "code": "97151",
+    "units": 8
+  }
+}

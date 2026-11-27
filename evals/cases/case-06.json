@@ -1,0 +1,24 @@
+{
+  "id": "case-06",
+  "note": "Mastery met, 75 min",
+  "input": "75 min home session w/ Ethan. matching identical pictures 10/10 indep - mastery criteria met (3rd consecutive session). intraverbal fill-ins 6/10 w/ echoic prompt. aggression (hitting) 0x.",
+  "client_name": "Ethan",
+  "minutes": 75,
+  "expect": {
+    "numbers": [
+      "10/10",
+      "6/10"
+    ],
+    "facts": [
+      "matching identical pictures 10 of 10 independent",
+      "mastery criteria met",
+      "intraverbal fill-ins 6 of 10 with echoic prompt",
+      "no hitting"
+    ],
+    "must_not_contain": [
+      "Ethan"
+    ],
+    "code": "97153",
+    "units": 5
+  }
+}

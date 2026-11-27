@@ -1,0 +1,33 @@
+{
+  "id": "case-14",
+  "note": "Seven goals, clinic",
+  "input": "60 min w/ Zoe at clinic. mands 9/10 indep. tacts 7/10 indep. receptive ID 8/10 w/ gestural. imitation 10/10 indep. body parts (LR) 6/10 w/ model. intraverbals 4/10 w/ echoic. hand-raising in group 3/5. SIB 0x.",
+  "client_name": "Zoe",
+  "minutes": 60,
+  "expect": {
+    "numbers": [
+      "9/10",
+      "7/10",
+      "8/10",
+      "10/10",
+      "6/10",
+      "4/10",
+      "3/5"
+    ],
+    "facts": [
+      "mands 9 of 10 independent",
+      "tacts 7 of 10 independent",
+      "receptive ID 8 of 10 with gestural prompt",
+      "imitation 10 of 10 independent",
+      "body parts 6 of 10 with model prompt",
+      "intraverbals 4 of 10 with echoic prompt",
+      "hand-raising 3 of 5",
+      "no self-injury"
+    ],
+    "must_not_contain": [
+      "Zoe"
+    ],
+    "code": "97153",
+    "units": 4
+  }
+}

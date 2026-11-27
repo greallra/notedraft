@@ -1,0 +1,22 @@
+{
+  "id": "case-11",
+  "note": "Telehealth dad, email",
+  "input": "telehealth 45 min parent training w/ Mason's dad. reviewed data sheets: dad recorded 3 tantrums this week vs 7 last week. coached dad on planned ignoring + reinforcing calm behavior. send handouts to mason.dad@example.com.",
+  "client_name": "Mason",
+  "minutes": 45,
+  "expect": {
+    "numbers": [],
+    "facts": [
+      "reviewed data sheets",
+      "father recorded 3 tantrums this week versus 7 last week",
+      "coached on planned ignoring and reinforcing calm behavior",
+      "handouts to be emailed"
+    ],
+    "must_not_contain": [
+      "Mason",
+      "mason.dad@example.com"
+    ],
+    "code": "97156",
+    "units": 3
+  }
+}

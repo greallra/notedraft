@@ -1,0 +1,23 @@
+{
+  "id": "case-17",
+  "note": "Form and notes disagree on length",
+  "input": "45 min w/ Owen at clinic. puzzles 5/5 indep. mands 7/10 w/ verbal prompt. 1 elopement attempt, blocked.",
+  "client_name": "Owen",
+  "minutes": 60,
+  "expect": {
+    "numbers": [
+      "5/5",
+      "7/10"
+    ],
+    "facts": [
+      "puzzles 5 of 5 independent",
+      "mands 7 of 10 with verbal prompt",
+      "one elopement attempt blocked"
+    ],
+    "must_not_contain": [
+      "Owen"
+    ],
+    "code": "97153",
+    "units": 4
+  }
+}

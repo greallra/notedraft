@@ -1,0 +1,24 @@
+{
+  "id": "case-24",
+  "note": "Name in different cases",
+  "input": "JAMES arrived late, 40 min session. james mands 6/10 indep. James's tacts 5/10 w/ gestural. james cried 2x at transitions.",
+  "client_name": "James",
+  "minutes": 40,
+  "expect": {
+    "numbers": [
+      "6/10",
+      "5/10"
+    ],
+    "facts": [
+      "arrived late",
+      "mands 6 of 10 independent",
+      "tacts 5 of 10 with gestural prompt",
+      "cried twice at transitions"
+    ],
+    "must_not_contain": [
+      "James"
+    ],
+    "code": "97153",
+    "units": 3
+  }
+}

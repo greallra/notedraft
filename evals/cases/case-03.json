@@ -1,0 +1,22 @@
+{
+  "id": "case-03",
+  "note": "School support, 30 min",
+  "input": "30 min school support w/ Ella in classroom. followed group instructions 4/6 opportunities w/ verbal prompt. requested break w/ break card 3x. no problem behavior observed.",
+  "client_name": "Ella",
+  "minutes": 30,
+  "expect": {
+    "numbers": [
+      "4/6"
+    ],
+    "facts": [
+      "followed group instructions 4 of 6 with verbal prompt",
+      "requested a break with a break card 3 times",
+      "no problem behavior"
+    ],
+    "must_not_contain": [
+      "Ella"
+    ],
+    "code": "97153",
+    "units": 2
+  }
+}

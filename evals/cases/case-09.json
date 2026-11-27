@@ -1,0 +1,23 @@
+{
+  "id": "case-09",
+  "note": "BCBA prompt fading, 53 min",
+  "input": "53 min BCBA visit at clinic w/ Aiden + RBT. faded prompts on 'wh' questions from full verbal to partial verbal. Aiden answered 'what' questions 7/10 w/ partial verbal prompt. RBT treatment fidelity 85%.",
+  "client_name": "Aiden",
+  "minutes": 53,
+  "expect": {
+    "numbers": [
+      "7/10",
+      "85%"
+    ],
+    "facts": [
+      "prompts faded from full verbal to partial verbal",
+      "answered what questions 7 of 10 with partial verbal prompt",
+      "RBT fidelity 85%"
+    ],
+    "must_not_contain": [
+      "Aiden"
+    ],
+    "code": "97155",
+    "units": 4
+  }
+}

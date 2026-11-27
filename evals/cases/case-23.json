@@ -1,0 +1,24 @@
+{
+  "id": "case-23",
+  "note": "Heavy shorthand",
+  "input": "1.5 hr NET + DTT w/ Jack. FCT: mand for break 5/5 indep. SIB 3x (head hitting), each <3 sec, blocked + redirected. DRA for quiet hands 80% intervals. pairing w/ new RBT, Jack approached her 4x indep.",
+  "client_name": "Jack",
+  "minutes": 90,
+  "expect": {
+    "numbers": [
+      "5/5",
+      "80%"
+    ],
+    "facts": [
+      "break mands 5 of 5 independent",
+      "self-injury (head hitting) 3 times, blocked and redirected",
+      "quiet hands 80% of intervals",
+      "pairing with a new RBT"
+    ],
+    "must_not_contain": [
+      "Jack"
+    ],
+    "code": "97153",
+    "units": 6
+  }
+}

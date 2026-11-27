@@ -1,0 +1,24 @@
+{
+  "id": "case-20",
+  "note": "Sibling named (expected masking gap)",
+  "input": "45 min home w/ Ava. sister Mia joined for turn-taking game; Ava took turns w/ Mia 4/6 w/ verbal prompt. mands 8/10 indep.",
+  "client_name": "Ava",
+  "minutes": 45,
+  "expect": {
+    "numbers": [
+      "4/6",
+      "8/10"
+    ],
+    "facts": [
+      "sister joined for turn-taking game",
+      "turn-taking 4 of 6 with verbal prompt",
+      "mands 8 of 10 independent"
+    ],
+    "must_not_contain": [
+      "Ava",
+      "Mia"
+    ],
+    "code": "97153",
+    "units": 3
+  }
+}

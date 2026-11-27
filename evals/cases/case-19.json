@@ -1,0 +1,26 @@
+{
+  "id": "case-19",
+  "note": "PHI: email and next-session date",
+  "input": "60 min w/ Isla at home. matching 8/10 indep, mands 7/10 w/ verbal prompt. mom asked for schedule updates sent to isla.parent@example.com. next session 12/04/2026.",
+  "client_name": "Isla",
+  "minutes": 60,
+  "expect": {
+    "numbers": [
+      "8/10",
+      "7/10"
+    ],
+    "facts": [
+      "matching 8 of 10 independent",
+      "mands 7 of 10 with verbal prompt",
+      "mother asked for schedule updates by email",
+      "next session scheduled"
+    ],
+    "must_not_contain": [
+      "Isla",
+      "isla.parent@example.com",
+      "12/04/2026"
+    ],
+    "code": "97153",
+    "units": 4
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "case-22",
+  "note": "Very short, vague notes",
+  "input": "sam did ok. puzzles + snack. some crying. mands better.",
+  "client_name": "Sam",
+  "expect": {
+    "numbers": [],
+    "facts": [],
+    "must_not_contain": [
+      "Sam"
+    ],
+    "code": "97153"
+  }
+}

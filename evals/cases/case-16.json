@@ -1,0 +1,21 @@
+{
+  "id": "case-16",
+  "note": "Missing session length",
+  "input": "w/ Lily at home. mands 6/10 indep, tacts 4/10 w/ gestural prompt. crying at start of session, settled after 5 min w/ preferred toy.",
+  "client_name": "Lily",
+  "expect": {
+    "numbers": [
+      "6/10",
+      "4/10"
+    ],
+    "facts": [
+      "mands 6 of 10 independent",
+      "tacts 4 of 10 with gestural prompt",
+      "crying at start, settled after 5 minutes with preferred toy"
+    ],
+    "must_not_contain": [
+      "Lily"
+    ],
+    "code": "97153"
+  }
+}

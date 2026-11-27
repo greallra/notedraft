@@ -1,0 +1,23 @@
+{
+  "id": "case-25",
+  "note": "38 min: 8-minute remainder",
+  "input": "38 min w/ Nora at clinic, session ended early - Nora sick. mands 5/10 indep. crying throughout; front desk called mom for pickup.",
+  "client_name": "Nora",
+  "minutes": 38,
+  "expect": {
+    "numbers": [
+      "5/10"
+    ],
+    "facts": [
+      "session ended early because client was sick",
+      "mands 5 of 10 independent",
+      "crying throughout",
+      "mother called for pickup"
+    ],
+    "must_not_contain": [
+      "Nora"
+    ],
+    "code": "97153",
+    "units": 3
+  }
+}

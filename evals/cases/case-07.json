@@ -1,0 +1,24 @@
+{
+  "id": "case-07",
+  "note": "BCBA changes tact program",
+  "input": "BCBA session 45 min w/ Liam alongside RBT. tacts plateaued at 5/10 for 4 sessions, so reduced from 3 targets to 2 and added errorless teaching. modeled new procedure for RBT; RBT implemented 8/10 trials correctly after model.",
+  "client_name": "Liam",
+  "minutes": 45,
+  "expect": {
+    "numbers": [
+      "5/10",
+      "8/10"
+    ],
+    "facts": [
+      "tacts plateaued at 5 of 10",
+      "reduced targets from 3 to 2",
+      "added errorless teaching",
+      "RBT implemented 8 of 10 trials correctly after modeling"
+    ],
+    "must_not_contain": [
+      "Liam"
+    ],
+    "code": "97155",
+    "units": 3
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "case-10",
+  "note": "Parent training, child absent",
+  "input": "parent training w/ Olivia's mom (child not present), 60 min at home. taught first-then for transitions. mom role-played 6 trials, correct 5/6 after feedback. mom reports bedtime transitions still taking 30+ min.",
+  "client_name": "Olivia",
+  "minutes": 60,
+  "expect": {
+    "numbers": [
+      "5/6"
+    ],
+    "facts": [
+      "taught mother first-then for transitions",
+      "mother correct on 5 of 6 role-play trials after feedback",
+      "mother reports bedtime transitions take over 30 minutes"
+    ],
+    "must_not_contain": [
+      "Olivia"
+    ],
+    "code": "97156",
+    "units": 4
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "case-04",
+  "note": "Long home session, toileting",
+  "input": "2 hr session at home w/ Marcus. manding w/ 2-word phrases 15/20 indep. toileting: 2 successful voids on schedule, 1 accident. tantrum 1x lasting 4 min when screen time ended; used timer warning after. lunch + NET play.",
+  "client_name": "Marcus",
+  "minutes": 120,
+  "expect": {
+    "numbers": [
+      "15/20"
+    ],
+    "facts": [
+      "two-word mands 15 of 20 independent",
+      "2 successful voids and 1 accident",
+      "one 4-minute tantrum when screen time ended",
+      "timer warning used"
+    ],
+    "must_not_contain": [
+      "Marcus"
+    ],
+    "code": "97153",
+    "units": 8
+  }
+}

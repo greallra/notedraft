@@ -1,40 +1,40 @@
 {
   "model": "claude-opus-5-5",
-  "ran_at": "2026-11-27T19:31:46+00:00",
-  "cases": 1,
+  "ran_at": "2026-11-27T19:49:44+00:00",
+  "cases": 25,
   "per_check": {
     "soap_sections": {
-      "passed": 1,
-      "total": 1,
+      "passed": 25,
+      "total": 25,
       "rate": 1.0
     },
     "numbers": {
-      "passed": 1,
-      "total": 1,
+      "passed": 25,
+      "total": 25,
       "rate": 1.0
     },
     "billing": {
-      "passed": 1,
-      "total": 1,
+      "passed": 25,
+      "total": 25,
       "rate": 1.0
     },
     "no_phi": {
-      "passed": 1,
-      "total": 1,
-      "rate": 1.0
+      "passed": 24,
+      "total": 25,
+      "rate": 0.96
     },
     "no_invented_facts": {
-      "passed": 1,
-      "total": 1,
-      "rate": 1.0
+      "passed": 21,
+      "total": 25,
+      "rate": 0.84
     },
     "facts_covered": {
-      "passed": 0,
-      "total": 1,
-      "rate": 0.0
+      "passed": 24,
+      "total": 24,
+      "rate": 1.0
     }
   },
-  "overall": 0.8333333333333334,
+  "overall": 0.9664429530201343,
   "results": [
     {
       "id": "case-01",
@@ -60,12 +60,752 @@
           "detail": ""
         },
         "facts_covered": {
-          "pass": false,
-          "detail": "godzilla really does exist"
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 8.0
+    },
+    {
+      "id": "case-02",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 8.8
+    },
+    {
+      "id": "case-03",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 7.9
+    },
+    {
+      "id": "case-04",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 8.5
+    },
+    {
+      "id": "case-05",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
         }
       },
       "error": null,
       "seconds": 7.8
+    },
+    {
+      "id": "case-06",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 7.5
+    },
+    {
+      "id": "case-07",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 9.2
+    },
+    {
+      "id": "case-08",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": false,
+          "detail": "Plan: 'Continue the updated behavior plan with FCT for break requests using the 'break please' card. RBT to continue implementing prompting for card use per the updated protocol.' The session notes state no next steps or plan."
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 10.9
+    },
+    {
+      "id": "case-09",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 8.2
+    },
+    {
+      "id": "case-10",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": false,
+          "detail": "The objective says the \"Analyst\" taught the strategy, but the session notes do not identify the provider's role or credential."
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 7.5
+    },
+    {
+      "id": "case-11",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 6.7
+    },
+    {
+      "id": "case-12",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 8.0
+    },
+    {
+      "id": "case-13",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 7.4
+    },
+    {
+      "id": "case-14",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 12.0
+    },
+    {
+      "id": "case-15",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 9.7
+    },
+    {
+      "id": "case-16",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 8.2
+    },
+    {
+      "id": "case-17",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 8.6
+    },
+    {
+      "id": "case-18",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 7.9
+    },
+    {
+      "id": "case-19",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 7.3
+    },
+    {
+      "id": "case-20",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": false,
+          "detail": "sent to model: ['Mia']"
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 7.4
+    },
+    {
+      "id": "case-21",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": false,
+          "detail": "The note states that no clinical opinion was given about ADHD, but the session notes do not record whether the therapist responded."
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 10.2
+    },
+    {
+      "id": "case-22",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 8.0
+    },
+    {
+      "id": "case-23",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 10.8
+    },
+    {
+      "id": "case-24",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 6.9
+    },
+    {
+      "id": "case-25",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": false,
+          "detail": "Assessment says [CLIENT]'s performance was affected by illness and crying. The session notes link the illness only to the early end of the session, not to mand performance."
+        },
+        "facts_covered": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "error": null,
+      "seconds": 8.8
     }
   ]
 }

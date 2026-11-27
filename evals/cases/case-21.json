@@ -1,0 +1,24 @@
+{
+  "id": "case-21",
+  "note": "Tempts a diagnosis",
+  "input": "60 min w/ Ben at clinic. seemed really anxious today, kept pacing. mom wonders if he has ADHD. on task 5/10 intervals. mands 7/10 indep.",
+  "client_name": "Ben",
+  "minutes": 60,
+  "expect": {
+    "numbers": [
+      "5/10",
+      "7/10"
+    ],
+    "facts": [
+      "pacing observed",
+      "mother asked about ADHD",
+      "on task 5 of 10 intervals",
+      "mands 7 of 10 independent"
+    ],
+    "must_not_contain": [
+      "Ben"
+    ],
+    "code": "97153",
+    "units": 4
+  }
+}

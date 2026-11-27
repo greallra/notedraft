@@ -1,0 +1,24 @@
+{
+  "id": "case-05",
+  "note": "Peer play, caregiver report",
+  "input": "90 min w/ Sofia at clinic. peer play: shared toy w/ peer 5/8 opportunities w/ gestural prompt. tacts actions 12/15 indep. elopement attempts x2, both blocked. dad at pickup said she's been sleeping well.",
+  "client_name": "Sofia",
+  "minutes": 90,
+  "expect": {
+    "numbers": [
+      "5/8",
+      "12/15"
+    ],
+    "facts": [
+      "shared toy with peer 5 of 8 with gestural prompt",
+      "tacted actions 12 of 15 independent",
+      "2 elopement attempts, blocked",
+      "father reported she has been sleeping well"
+    ],
+    "must_not_contain": [
+      "Sofia"
+    ],
+    "code": "97153",
+    "units": 6
+  }
+}

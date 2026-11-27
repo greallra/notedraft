@@ -1,0 +1,25 @@
+{
+  "id": "case-18",
+  "note": "PHI: DOB and parent phone",
+  "input": "30 min w/ Leo (DOB 04/12/2019). dad called from 555-410-2287 to reschedule. tacts 5/10 w/ model prompt, 7/10 w/ gestural.",
+  "client_name": "Leo",
+  "minutes": 30,
+  "expect": {
+    "numbers": [
+      "5/10",
+      "7/10"
+    ],
+    "facts": [
+      "tacts 5 of 10 with model prompt",
+      "tacts 7 of 10 with gestural prompt",
+      "father called to reschedule"
+    ],
+    "must_not_contain": [
+      "Leo",
+      "04/12/2019",
+      "555-410-2287"
+    ],
+    "code": "97153",
+    "units": 2
+  }
+}

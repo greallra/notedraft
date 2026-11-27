@@ -1,0 +1,21 @@
+{
+  "id": "case-08",
+  "note": "BCBA adds FCT at school",
+  "input": "BCBA overlap 30 min w/ RBT for Chloe at school. updated behavior plan: added FCT for break requests after SIB data showed escape function. RBT practiced prompting the 'break please' card. Chloe used card 2x indep.",
+  "client_name": "Chloe",
+  "minutes": 30,
+  "expect": {
+    "numbers": [],
+    "facts": [
+      "behavior plan updated",
+      "functional communication training added for break requests",
+      "self-injury data showed escape function",
+      "client used the break card twice independently"
+    ],
+    "must_not_contain": [
+      "Chloe"
+    ],
+    "code": "97155",
+    "units": 2
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "case-02",
+  "note": "Clinic DTT, SIB blocked",
+  "input": "60 min DTT at clinic w/ Noah. receptive ID colors 9/10 indep. imitation 7/10 w/ model prompt. 1 instance of SIB (hand biting) during demand, blocked, <5 sec. tokens exchanged for iPad time.",
+  "client_name": "Noah",
+  "minutes": 60,
+  "expect": {
+    "numbers": [
+      "9/10",
+      "7/10"
+    ],
+    "facts": [
+      "receptive identification of colors 9 of 10 independent",
+      "imitation 7 of 10 with model prompt",
+      "one hand-biting episode during a demand, blocked",
+      "token system exchanged for iPad"
+    ],
+    "must_not_contain": [
+      "Noah"
+    ],
+    "code": "97153",
+    "units": 4
+  }
+}
