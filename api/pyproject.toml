@@ -7,7 +7,12 @@ authors = [
     { name = "Ronan Greally", email = "greallra@tcd.ie" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "anthropic>=2.14.0",
+    "fastapi>=0.165.0",
+    "mangum>=0.22.0",
+    "pydantic>=2.14.4",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]
@@ -18,6 +23,8 @@ module-root = ""
 
 [dependency-groups]
 dev = [
+    "httpx>=0.28.1",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
+    "uvicorn[standard]>=0.54.0",
 ]

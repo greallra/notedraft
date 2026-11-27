@@ -1,26 +1,35 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Theme: dark, with a strong blue accent. Components use these names (bg-canvas, bg-surface, border-line,
+ * text-muted, bg-brand, text-brand-text, …) instead of raw colours, so the theme changes here in one place.
+ * The same values are passed to Clerk in app/clerk-appearance.ts.
+ */
+@theme {
+  --color-canvas: #070b14; /* page background */
+  --color-surface: #0f1626; /* cards */
+  --color-raised: #162036; /* inputs, table headers, inset panels */
+  --color-line: #1f2b45; /* borders */
+  --color-fg: #e6edf7; /* main text */
+  --color-muted: #8b9ab4; /* secondary text */
+  --color-brand: #2563eb; /* buttons, accents (white text on it is 5.2:1) */
+  --color-brand-hover: #1d4ed8;
+  --color-brand-text: #60a5fa; /* blue text and icons on dark backgrounds */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: dark; /* dark scrollbars, number spinners and autofill */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-canvas font-sans text-fg;
+}
+
+::selection {
+  @apply bg-brand/40;
 }

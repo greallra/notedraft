@@ -1,0 +1,20 @@
+{
+  "id": "case-01",
+  "note": "Standard RBT session, clean data",
+  "input": "45 min 1:1 w/ Jamie at home. mands 8/10 indep, tacts 6/10 w/ gestural prompt. 2 episodes of flopping during transitions, redirected w/ first-then board. Mom present last 10 min.",
+  "client_name": "Jamie",
+  "minutes": 45,
+  "expect": {
+    "numbers": ["8/10", "6/10"],
+    "facts": [
+      "mands 8 of 10 independent",
+      "tacts 6 of 10 with gestural prompt",
+      "2 flopping episodes during transitions",
+      "first-then board used",
+      "mother present"
+    ],
+    "must_not_contain": ["Jamie"],
+    "code": "97153",
+    "units": 3
+  }
+}

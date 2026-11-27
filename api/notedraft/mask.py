@@ -42,7 +42,7 @@ _PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("ID", re.compile(r"\b[A-Za-z]{0,3}\d{6,}\b")),  # MRN 12345678, A1234567
 ]
 
-_PLACEHOLDER = re.compile(r"\[(?:CLIENT|(?:EMAIL|PHONE|DATE|ID)_\d+)\]")
+PLACEHOLDER = re.compile(r"\[(?:CLIENT|(?:EMAIL|PHONE|DATE|ID)_\d+)\]")
 
 
 def mask_phi(text: str, client_name: str) -> tuple[str, dict[str, str]]:
@@ -72,4 +72,4 @@ def mask_phi(text: str, client_name: str) -> tuple[str, dict[str, str]]:
 
 def unmask(text: str, mapping: dict[str, str]) -> str:
     """Put the original values back. Placeholders missing from the mapping are left as they are."""
-    return _PLACEHOLDER.sub(lambda m: mapping.get(m.group(0), m.group(0)), text)
+    return PLACEHOLDER.sub(lambda m: mapping.get(m.group(0), m.group(0)), text)
