@@ -8,15 +8,74 @@
 import argparse
 import json
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
+from functools import cache
 from pathlib import Path
 
+import anthropic
+from pydantic import BaseModel
+
 # Works because `uv run --project api` runs inside the api's virtualenv, where the notedraft package is installed.
-from notedraft.draft import draft_note
+# MODEL comes from draft.py so the judge always uses the same model as the app.
+from notedraft.draft import MODEL, DraftError, draft_note
 
 # Paths are relative to this file, so the script works from any folder.
 ROOT = Path(__file__).parent
 CASES_DIR = ROOT / "cases"
 RESULTS_DIR = ROOT / "results"
+THRESHOLD = 0.90  # a full run below this fails (CI in step 9)
+# Every check, in report order. A case that errors fails all of these.
+CHECKS = ["soap_sections", "numbers", "billing", "no_phi", "no_invented_facts", "facts_covered"]
+
+
+# ---------- Claude as judge ----------
+
+
+class Judgement(BaseModel):
+    """The shape the judge must answer in. Lists, not a score: empty means pass, and each item says what's wrong."""
+
+    unsupported_claims: list[str]  # claims in the note that the session notes don't support
+    missing_facts: list[str]  # expected facts the note doesn't cover
+
+
+JUDGE_PROMPT = """You check a clinical note written from a therapist's session notes.
+
+1. unsupported_claims: list every claim in the note that the session notes do not support. Expanding shorthand \
+("indep" -> "independently"), adding a percentage that matches a stated fraction, and writing "Not documented." \
+are supported. Restating a fact in clinical language is supported. Anything that adds new trials, behaviours, \
+prompts, causes, diagnoses or caregiver reports is unsupported.
+2. missing_facts: from the list of expected facts, list the ones the note does not cover. Same meaning in different \
+words counts as covered.
+
+Placeholders like [CLIENT] and [DATE_1] are fine. Return empty lists when there is nothing to report."""
+
+
+@cache  # one client for the whole run, created on first use (not at import, so loading the file needs no API key)
+def _client() -> anthropic.Anthropic:
+    return anthropic.Anthropic()
+
+
+def judge(masked_input: str, masked_note: dict, facts: list[str]) -> Judgement:
+    # Only masked text goes to Claude, the judge included (CLAUDE.md).
+    content = (
+        f"Session notes:\n{masked_input}\n\n"
+        f"Clinical note (JSON):\n{json.dumps(masked_note, indent=2)}\n\n"
+        "Expected facts:\n" + "\n".join(f"- {f}" for f in facts or ["(none)"])
+    )
+    # Same structured-output call as draft.py: the answer must match Judgement, and comes back as an object.
+    response = _client().messages.parse(
+        model=MODEL,
+        max_tokens=4000,
+        system=JUDGE_PROMPT,
+        output_config={"effort": "low"},  # a checklist, not hard reasoning: cheaper and faster
+        output_format=Judgement,
+        messages=[{"role": "user", "content": content}],
+    )
+    if response.parsed_output is None:
+        raise RuntimeError(f"judge returned no result (stop_reason={response.stop_reason})")
+    return response.parsed_output
 
 
 # ---------- Rule checks ----------
@@ -50,7 +109,65 @@ def check_case(case: dict, result: dict) -> dict:
     leaked = [s for s in expect.get("must_not_contain", []) if s.lower() in result["masked_input"].lower()]
     checks["no_phi"] = {"pass": not leaked, "detail": f"sent to model: {leaked}" if leaked else ""}
 
+    # 5 and 6. Claude as judge: one call answers both questions.
+    j = judge(result["masked_input"], note, expect.get("facts", []))
+    # The judge's list items become the detail, so a failure says exactly which claim was invented.
+    checks["no_invented_facts"] = {"pass": not j.unsupported_claims, "detail": "; ".join(j.unsupported_claims)}
+    # Only scored when the case lists facts: a case with none (like the vague case-22) skips it.
+    if expect.get("facts"):
+        checks["facts_covered"] = {"pass": not j.missing_facts, "detail": "; ".join(j.missing_facts)}
+
     return checks
+
+
+def run_case(case: dict) -> dict:
+    """Draft one case and score it. Never raises: a failure is recorded, so one bad case can't stop the run."""
+    start = time.perf_counter()  # a clock for measuring durations (more precise than time.time())
+    try:
+        result = draft_note(case["input"], case.get("client_name", ""), case.get("minutes"))
+        checks = check_case(case, result)
+        error = None
+    # The errors we expect: the draft was unusable (DraftError), the API failed (bad key, rate limit, outage),
+    # or the judge returned nothing (RuntimeError from judge()). Anything else is a bug in run.py and should crash.
+    except (DraftError, anthropic.APIError, RuntimeError) as e:
+        # A case that errors fails every check. If it were skipped instead, the score would go UP when things break.
+        checks = {c: {"pass": False, "detail": "error"} for c in CHECKS}
+        error = f"{type(e).__name__}: {e}"
+    return {"id": case["id"], "checks": checks, "error": error, "seconds": round(time.perf_counter() - start, 1)}
+
+
+# ---------- Report ----------
+
+
+def summarise(results: list[dict]) -> dict:
+    """Pass rate per check, plus one overall score."""
+    per_check = {}
+    for c in CHECKS:
+        # Only cases where this check ran: facts_covered is skipped for cases with no facts, so it isn't counted.
+        ran = [r["checks"][c]["pass"] for r in results if c in r["checks"]]
+        # sum() of booleans counts the Trues (True == 1). A check that never ran counts as 100%, not a division by zero.
+        per_check[c] = {"passed": sum(ran), "total": len(ran), "rate": sum(ran) / len(ran) if ran else 1.0}
+    # Overall = every check run across every case, so a check that ran on more cases weighs more.
+    passed = sum(v["passed"] for v in per_check.values())
+    total = sum(v["total"] for v in per_check.values())
+    return {"per_check": per_check, "overall": passed / total if total else 0.0}
+
+
+def print_report(results: list[dict], summary: dict) -> None:
+    # Format specs: <20 = left-align in 20 characters, >10 = right-align in 10, .0% = percentage with no decimals.
+    print(f"\n{'check':<20}{'passed':>10}{'rate':>8}")
+    for c, v in summary["per_check"].items():
+        print(f"{c:<20}{v['passed']:>5}/{v['total']:<4}{v['rate']:>8.0%}")
+    print(f"{'overall':<20}{'':>10}{summary['overall']:>8.0%}  (threshold {THRESHOLD:.0%})\n")
+
+    # Then only what failed, with the reason: that's what you act on.
+    for r in results:
+        failed = {c: v["detail"] for c, v in r["checks"].items() if not v["pass"]}
+        if r["error"]:
+            print(f"  {r['id']}: ERROR {r['error']}")  # one line instead of six identical "error" lines
+        elif failed:
+            for c, detail in failed.items():
+                print(f"  {r['id']} {c}: {detail}")
 
 
 def main() -> int:
@@ -69,18 +186,31 @@ def main() -> int:
         print("no cases found")
         return 1
 
-    # Step 3: call the real model on each case and print what comes back. Costs 1 API call per case.
-    for case in cases:
-        print(f"=== {case['id']}: {case['note']}")
-        # Same function the API uses. .get() because client_name and minutes are optional in a case.
-        result = draft_note(case["input"], case.get("client_name", ""), case.get("minutes"))
-        # What Claude was sent: the name should be [CLIENT] here.
-        print("masked_input:", result["masked_input"])
-        # What Claude returned, still masked. indent=2 prints the JSON readably.
-        print(json.dumps(result["masked_note"], indent=2))
-        # Step 4: score it against the answer key.
-        print("checks:", json.dumps(check_case(case, result), indent=2))
-    return 0
+    print(f"running {len(cases)} cases with {MODEL}...")
+    # Step 8: run up to 5 cases at the same time. Each case spends almost all its time waiting for Claude,
+    # so threads overlap the waiting: 25 cases take about a fifth of the time. 5, not 25, to stay under rate limits.
+    # pool.map works like map(): results come back in the same order as `cases`, whichever case finishes first.
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        results = list(pool.map(run_case, cases))
+    summary = summarise(results)
+    print_report(results, summary)
+
+    # Save everything: the score, per-check rates and every case's details. latest.json is committed (see
+    # .gitignore), so a PR that changes the prompt also shows how the score changed.
+    RESULTS_DIR.mkdir(exist_ok=True)  # git doesn't keep empty folders, so make sure it exists
+    out = {
+        "model": MODEL,
+        "ran_at": datetime.now(UTC).isoformat(timespec="seconds"),  # e.g. 2026-11-27T14:05:09+00:00
+        "cases": len(cases),
+        **summary,  # unpacks per_check and overall into this dict
+        "results": results,
+    }
+    # indent=2 so a git diff shows which lines changed; the final newline keeps editors and git happy.
+    (RESULTS_DIR / "latest.json").write_text(json.dumps(out, indent=2) + "\n")
+
+    # Exit code: 1 fails CI (step 9). Only a full run can fail: 1 or 5 cases are too few to judge the prompt by.
+    partial = args.fast or args.case
+    return 0 if summary["overall"] >= THRESHOLD or partial else 1
 
 
 if __name__ == "__main__":

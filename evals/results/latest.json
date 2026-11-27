@@ -1,0 +1,71 @@
+{
+  "model": "claude-opus-5-5",
+  "ran_at": "2026-11-27T19:31:46+00:00",
+  "cases": 1,
+  "per_check": {
+    "soap_sections": {
+      "passed": 1,
+      "total": 1,
+      "rate": 1.0
+    },
+    "numbers": {
+      "passed": 1,
+      "total": 1,
+      "rate": 1.0
+    },
+    "billing": {
+      "passed": 1,
+      "total": 1,
+      "rate": 1.0
+    },
+    "no_phi": {
+      "passed": 1,
+      "total": 1,
+      "rate": 1.0
+    },
+    "no_invented_facts": {
+      "passed": 1,
+      "total": 1,
+      "rate": 1.0
+    },
+    "facts_covered": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0.0
+    }
+  },
+  "overall": 0.8333333333333334,
+  "results": [
+    {
+      "id": "case-01",
+      "checks": {
+        "soap_sections": {
+          "pass": true,
+          "detail": ""
+        },
+        "numbers": {
+          "pass": true,
+          "detail": ""
+        },
+        "billing": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_phi": {
+          "pass": true,
+          "detail": ""
+        },
+        "no_invented_facts": {
+          "pass": true,
+          "detail": ""
+        },
+        "facts_covered": {
+          "pass": false,
+          "detail": "godzilla really does exist"
+        }
+      },
+      "error": null,
+      "seconds": 7.8
+    }
+  ]
+}
