@@ -2,7 +2,6 @@ import pytest
 
 from notedraft.mask import mask_phi, unmask
 
-
 # --- Client name ---
 
 

@@ -28,8 +28,6 @@ export async function draftNote(_prev: DraftState, form: FormData): Promise<Draf
 
   let result;
   try {
-    console.log(1, parsed.data);
-    
     result = await callDraftApi(parsed.data);
   } catch (e) {
     // No credit taken when drafting fails.
