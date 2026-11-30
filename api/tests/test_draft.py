@@ -1,10 +1,12 @@
 """draft_note with a fake Claude client: no network, no API key needed."""
 
+import json
 from types import SimpleNamespace
 
 import pytest
 
 from notedraft.draft import DraftError, draft_note
+from notedraft.llm import strict_schema
 from notedraft.prompt import NoteDraft
 
 
@@ -97,3 +99,72 @@ def test_unknown_placeholder_in_output_gives_a_warning():
 def test_unusable_model_answers_raise(stop_reason):
     with pytest.raises(DraftError):
         draft_note(TEXT, "Jamie", 45, client=FakeClient(make_note(), stop_reason=stop_reason))
+
+
+# --- MODEL_PROVIDER=groq ---
+
+
+class FakeGroq:
+    """Stands in for groq.Groq: records the request and returns the note as JSON text, like the real API."""
+
+    def __init__(self, note: dict, finish_reason: str = "stop"):
+        self.sent: dict = {}
+        message = SimpleNamespace(content=json.dumps(note))
+        response = SimpleNamespace(choices=[SimpleNamespace(message=message, finish_reason=finish_reason)])
+
+        def create(**kwargs):
+            self.sent = kwargs
+            return response
+
+        self.chat = SimpleNamespace(completions=SimpleNamespace(create=create))
+
+
+def test_default_provider_is_claude():
+    result = draft_note(TEXT, "Jamie", 45, client=FakeClient(make_note()))
+    assert result["model"] == "claude-opus-5-5"
+
+
+def test_groq_provider_gets_only_masked_text_and_same_rules(monkeypatch):
+    monkeypatch.setenv("MODEL_PROVIDER", "groq")
+    groq_client = FakeGroq(make_note(units=9))  # wrong units: our rule must still correct them
+    result = draft_note(TEXT, "Jamie", 45, client=groq_client)
+
+    assert result["model"] == "openai/gpt-oss-120b"
+    sent = groq_client.sent["messages"][1]["content"]
+    for secret in ["Jamie", "3/5/2024", "555-123-4567"]:
+        assert secret not in sent
+    assert result["soap"]["objective"] == "Jamie mands 8/10 independently."  # unmasked like the Claude path
+    assert result["billing"]["units"] == 3
+    assert any("corrected from 9 to 3" in w for w in result["warnings"])
+
+
+def test_groq_cut_off_reply_is_a_draft_error(monkeypatch):
+    monkeypatch.setenv("MODEL_PROVIDER", "groq")
+    with pytest.raises(DraftError, match="cut off"):
+        draft_note(TEXT, "Jamie", 45, client=FakeGroq(make_note(), finish_reason="length"))
+
+
+def test_unknown_provider_is_rejected(monkeypatch):
+    monkeypatch.setenv("MODEL_PROVIDER", "openai")
+    with pytest.raises(ValueError, match="MODEL_PROVIDER"):
+        draft_note(TEXT, "Jamie", 45, client=FakeClient(make_note()))
+
+
+def test_strict_schema_meets_groq_rules():
+    """Strict mode: every object lists all its fields as required and sets additionalProperties false; no $refs."""
+
+    def walk(node):
+        if isinstance(node, dict):
+            assert "$ref" not in node
+            if node.get("type") == "object":
+                assert node["additionalProperties"] is False
+                assert set(node["required"]) == set(node["properties"])
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+
+    schema = strict_schema(NoteDraft)
+    walk(schema)
+    assert schema["properties"]["billing"]["properties"]["code"]["enum"] == ["97151", "97153", "97155", "97156"]

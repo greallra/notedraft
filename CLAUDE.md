@@ -39,7 +39,8 @@ pnpm build
 ## Rules
 
 - **Never log unmasked text.** Logs hold request ids, lengths, timings and scores only, never note text or names.
-- **Only masked text goes to Claude.** `mask.py` runs before any model call; the database stores the masked version.
+- **Only masked text goes to the model** (Claude or Groq). `mask.py` runs before any model call; the database stores
+  the masked version.
 - **Prompt changes need an eval run.** After editing `api/notedraft/prompt.py`, run the evals and report the score
   before and after. Don't merge a change that drops the overall score below the CI threshold (90%).
 - **Billing codes only from `codes.py`.** Never hard-code a CPT code or unit rule anywhere else, including the prompt.
@@ -48,7 +49,10 @@ pnpm build
   locally in `.env` files (ignored).
 - **Payments go through `PaymentProvider`.** Webhook handling stays provider-agnostic; nothing outside
   `web/lib/payments/` knows whether the provider is mock or Stripe.
-- Model: `claude-opus-5-5` with structured JSON output.
+- Model: `claude-opus-5-5` with structured JSON output (production). `MODEL_PROVIDER=groq` switches the app and the
+  evals to `openai/gpt-oss-120b` on Groq's free tier for development; all model calls go through
+  `api/notedraft/llm.py`. Groq eval results go to `evals/results/latest-groq.json` and aren't comparable with
+  Claude's `latest.json`.
 
 ## Next.js
 

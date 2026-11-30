@@ -6,7 +6,7 @@ from notedraft.draft import DraftError
 
 KEY = "test-key"
 BODY = {"text": "45 min w/ Jamie. mands 8/10.", "client_name": "Jamie", "minutes": 45}
-FAKE_RESULT = {"billing": {"code": "97153", "units": 3, "reason": "x"}, "warnings": []}
+FAKE_RESULT = {"billing": {"code": "97153", "units": 3, "reason": "x"}, "warnings": [], "model": "claude-opus-5-5"}
 
 
 @pytest.fixture

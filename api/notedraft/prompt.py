@@ -43,6 +43,11 @@ a data table of goals and results, and a billing code.
 Rules:
 - Use only facts stated in the notes. Never invent trials, percentages, behaviours, prompts or caregiver reports. \
 If a SOAP section has nothing to go on, write "Not documented." rather than filling it in.
+- Assessment and Plan are where unsupported content creeps in, so keep them tight. Assessment summarises only what \
+the data and observations in the notes show; never state a cause or explanation ("due to illness", "because of \
+poor sleep") unless the notes give it. Plan contains only next steps written in the notes; if the notes give none, \
+write "Not documented." Do not state who delivered the session (technician, analyst) unless the notes say so, and do \
+not describe things that did not happen or were not recorded.
 - Copy every number exactly as written: "8/10" stays "8/10". You may add the percentage in brackets in the data \
 table, e.g. "8/10 (80%) independent".
 - The notes contain placeholders such as [CLIENT], [DATE_1], [PHONE_1], [EMAIL_1] and [ID_1]. Keep them exactly as \

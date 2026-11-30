@@ -3,23 +3,27 @@
     uv run --project api --env-file api/.env python evals/run.py          # all cases
     uv run --project api --env-file api/.env python evals/run.py --fast   # first 5, for quick checks
     uv run --project api --env-file api/.env python evals/run.py --case case-07
+
+MODEL_PROVIDER=groq in api/.env (or in front of the command) runs everything on Groq instead; see notedraft/llm.py.
 """
 
 import argparse
 import json
+import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
-from functools import cache
 from pathlib import Path
 
 import anthropic
+import groq
 from pydantic import BaseModel
 
 # Works because `uv run --project api` runs inside the api's virtualenv, where the notedraft package is installed.
-# MODEL comes from draft.py so the judge always uses the same model as the app.
-from notedraft.draft import MODEL, DraftError, draft_note
+# The judge goes through the same llm.complete() as the app, so with MODEL_PROVIDER=groq the whole run is Groq.
+from notedraft import llm
+from notedraft.draft import DraftError, draft_note
 
 # Paths are relative to this file, so the script works from any folder.
 ROOT = Path(__file__).parent
@@ -54,30 +58,16 @@ which you are not shown, and it is checked separately. Placeholders like [CLIENT
 empty lists when there is nothing to report."""
 
 
-@cache  # one client for the whole run, created on first use (not at import, so loading the file needs no API key)
-def _client() -> anthropic.Anthropic:
-    return anthropic.Anthropic()
-
-
 def judge(masked_input: str, masked_note: dict, facts: list[str]) -> Judgement:
-    # Only masked text goes to Claude, the judge included (CLAUDE.md).
+    # Only masked text goes to the model, the judge included (CLAUDE.md).
     content = (
         f"Session notes:\n{masked_input}\n\n"
         f"Clinical note (JSON):\n{json.dumps(masked_note, indent=2)}\n\n"
         "Expected facts:\n" + "\n".join(f"- {f}" for f in facts or ["(none)"])
     )
     # Same structured-output call as draft.py: the answer must match Judgement, and comes back as an object.
-    response = _client().messages.parse(
-        model=MODEL,
-        max_tokens=4000,
-        system=JUDGE_PROMPT,
-        output_config={"effort": "low"},  # a checklist, not hard reasoning: cheaper and faster
-        output_format=Judgement,
-        messages=[{"role": "user", "content": content}],
-    )
-    if response.parsed_output is None:
-        raise RuntimeError(f"judge returned no result (stop_reason={response.stop_reason})")
-    return response.parsed_output
+    # effort="low": a checklist, not hard reasoning, so cheaper and faster (Claude only; Groq ignores it).
+    return llm.complete(JUDGE_PROMPT, content, Judgement, effort="low")
 
 
 # ---------- Rule checks ----------
@@ -129,9 +119,9 @@ def run_case(case: dict) -> dict:
         result = draft_note(case["input"], case.get("client_name", ""), case.get("minutes"))
         checks = check_case(case, result)
         error = None
-    # The errors we expect: the draft was unusable (DraftError), the API failed (bad key, rate limit, outage),
-    # or the judge returned nothing (RuntimeError from judge()). Anything else is a bug in run.py and should crash.
-    except (DraftError, anthropic.APIError, RuntimeError) as e:
+    # The errors we expect: the draft or the judge's answer was unusable (DraftError), or the API failed (bad key,
+    # rate limit, outage) on either provider. Anything else is a bug in run.py and should crash.
+    except (DraftError, anthropic.APIError, groq.APIError) as e:
         # A case that errors fails every check. If it were skipped instead, the score would go UP when things break.
         checks = {c: {"pass": False, "detail": "error"} for c in CHECKS}
         error = f"{type(e).__name__}: {e}"
@@ -188,11 +178,18 @@ def main() -> int:
         print("no cases found")
         return 1
 
-    print(f"running {len(cases)} cases with {MODEL}...")
-    # Step 8: run up to 5 cases at the same time. Each case spends almost all its time waiting for Claude,
+    model = llm.current_model()
+    on_groq = llm.provider() == "groq"
+    if on_groq:
+        # Groq's free tier allows ~8K tokens a minute, about 2-3 calls. Wait out 429s (the SDK follows retry-after)
+        # instead of recording them as failures. Set before the first call, when the client is created.
+        os.environ.setdefault("GROQ_MAX_RETRIES", "10")
+    print(f"running {len(cases)} cases with {model}...")
+    # Run up to 5 cases at the same time. Each case spends almost all its time waiting for the model,
     # so threads overlap the waiting: 25 cases take about a fifth of the time. 5, not 25, to stay under rate limits.
+    # On Groq, one at a time: parallel calls would only hit the per-minute limit sooner.
     # pool.map works like map(): results come back in the same order as `cases`, whichever case finishes first.
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    with ThreadPoolExecutor(max_workers=1 if on_groq else 5) as pool:
         results = list(pool.map(run_case, cases))
     summary = summarise(results)
     print_report(results, summary)
@@ -201,14 +198,18 @@ def main() -> int:
     # .gitignore), so a PR that changes the prompt also shows how the score changed.
     RESULTS_DIR.mkdir(exist_ok=True)  # git doesn't keep empty folders, so make sure it exists
     out = {
-        "model": MODEL,
+        "model": model,
         "ran_at": datetime.now(UTC).isoformat(timespec="seconds"),  # e.g. 2026-11-27T14:05:09+00:00
         "cases": len(cases),
         **summary,  # unpacks per_check and overall into this dict
         "results": results,
     }
     # indent=2 so a git diff shows which lines changed; the final newline keeps editors and git happy.
-    (RESULTS_DIR / "latest.json").write_text(json.dumps(out, indent=2) + "\n")
+    # Claude's results go to latest.json (committed, used by CI). Groq's go to latest-groq.json (gitignored), so a
+    # development run on the free tier never overwrites the production model's record.
+    name = "latest-groq.json" if on_groq else "latest.json"
+    (RESULTS_DIR / name).write_text(json.dumps(out, indent=2) + "\n")
+    print(f"saved evals/results/{name}")
 
     # Exit code: 1 fails CI (step 9). Only a full run can fail: 1 or 5 cases are too few to judge the prompt by.
     partial = args.fast or args.case

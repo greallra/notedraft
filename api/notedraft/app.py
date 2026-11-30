@@ -7,9 +7,9 @@ import time
 import uuid
 
 import anthropic
+import groq
 from fastapi import Depends, FastAPI, Header, HTTPException
 from mangum import Mangum
-from pydantic import BaseModel, Field
 
 from notedraft.draft import DraftError, draft_note
 from notedraft.schemas import DraftRequest
@@ -41,11 +41,12 @@ def post_draft_note(req: DraftRequest) -> dict:
     except DraftError as e:
         log.warning("draft failed id=%s reason=%s", request_id, type(e).__name__)
         raise HTTPException(status_code=422, detail=str(e)) from e
-    except anthropic.RateLimitError as e:
+    # Both providers (see llm.py) get the same handling.
+    except (anthropic.RateLimitError, groq.RateLimitError) as e:
         log.warning("rate limited id=%s", request_id)
         raise HTTPException(status_code=503, detail="Busy, try again shortly.") from e
-    except anthropic.APIError as e:
-        # Anthropic's error message describes the request problem (bad param, bad key), never the note text.
+    except (anthropic.APIError, groq.APIError) as e:
+        # The provider's error message describes the request problem (bad param, bad key), never the note text.
         log.error(
             "model error id=%s type=%s status=%s message=%s",
             request_id,
@@ -57,8 +58,9 @@ def post_draft_note(req: DraftRequest) -> dict:
 
     # Lengths and timings only, never the text (CLAUDE.md).
     log.info(
-        "drafted id=%s input_chars=%d code=%s warnings=%d ms=%d",
+        "drafted id=%s model=%s input_chars=%d code=%s warnings=%d ms=%d",
         request_id,
+        result["model"],
         len(req.text),
         result["billing"]["code"],
         len(result["warnings"]),
