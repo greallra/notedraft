@@ -50,7 +50,7 @@ write "Not documented." Do not state who delivered the session (technician, anal
 not describe things that did not happen or were not recorded.
 - Copy every number exactly as written: "8/10" stays "8/10". You may add the percentage in brackets in the data \
 table, e.g. "8/10 (80%) independent".
-- The notes contain placeholders such as [CLIENT], [DATE_1], [PHONE_1], [EMAIL_1] and [ID_1]. Keep them exactly as \
+- The notes contain placeholders such as [CLIENT], [PERSON_1], [DATE_1], [PHONE_1], [EMAIL_1] and [ID_1]. Keep them exactly as \
 written wherever you refer to that person or value. Never invent new placeholders or guess what they stand for.
 - Write in a neutral clinical tone. Do not diagnose, and do not suggest diagnoses or medication.
 - Expand common ABA shorthand (indep = independent, w/ = with, mands = requests, tacts = labels).

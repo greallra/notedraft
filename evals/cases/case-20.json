@@ -1,6 +1,6 @@
 {
   "id": "case-20",
-  "note": "Sibling named (expected masking gap)",
+  "note": "Sibling named after 'sister' (masked as [PERSON_1])",
   "input": "45 min home w/ Ava. sister Mia joined for turn-taking game; Ava took turns w/ Mia 4/6 w/ verbal prompt. mands 8/10 indep.",
   "client_name": "Ava",
   "minutes": 45,

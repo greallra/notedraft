@@ -136,3 +136,38 @@ def test_unmask_works_on_model_output_that_reorders_placeholders():
 
 def test_unmask_leaves_unknown_placeholders_and_other_brackets():
     assert unmask("[CLIENT] and [DATE_9] and [note]", {"[CLIENT]": "Jamie"}) == "Jamie and [DATE_9] and [note]"
+
+
+# --- Other people (named after a relationship word) ---
+
+
+def test_sibling_named_after_relationship_word_is_masked_everywhere():
+    text = "45 min w/ Ava. sister Mia joined; Ava took turns w/ Mia 4/6."
+    masked, mapping = mask_phi(text, "Ava")
+
+    assert masked == "45 min w/ [CLIENT]. sister [PERSON_1] joined; [CLIENT] took turns w/ [PERSON_1] 4/6."
+    assert mapping == {"[CLIENT]": "Ava", "[PERSON_1]": "Mia"}
+
+
+def test_several_people_are_numbered_in_order_and_matched_in_any_case():
+    masked, mapping = mask_phi("Dad Tom called. Grandma's friend Rosa-Lee came; rosa-lee helped.", "")
+
+    assert masked == "Dad [PERSON_1] called. Grandma's friend [PERSON_2] came; [PERSON_2] helped."
+    assert mapping == {"[PERSON_1]": "Tom", "[PERSON_2]": "Rosa-Lee"}
+
+
+@pytest.mark.parametrize("text", ["sister joined for the game", "mom present last 10 min", "dad called to reschedule"])
+def test_lowercase_word_after_relationship_is_not_a_name(text):
+    assert mask_phi(text, "") == (text, {})
+
+
+def test_client_is_never_also_a_person():
+    masked, mapping = mask_phi("sister Ava played w/ Ava", "Ava")
+    assert masked == "sister [CLIENT] played w/ [CLIENT]"
+    assert "[PERSON_1]" not in mapping
+
+
+def test_person_round_trip():
+    text = "sister Mia and dad Tom joined Ava."
+    masked, mapping = mask_phi(text, "Ava")
+    assert unmask(masked, mapping) == text
