@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A new push to the same branch cancels the run that's still going: only the latest commit matters.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read # least privilege: CI only reads the code
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6 # installs uv; uv installs Python 3.12 from .python-version
+      - run: uv sync --locked # fails if uv.lock is out of date with pyproject.toml
+      - run: uv run ruff check
+      - run: uv run pytest -q
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: web/package.json # pnpm version from "packageManager"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22 # 22.18+ runs the .ts tests and scripts natively
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile # fails if the lockfile is out of date
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+
+  # Decides whether the evals need to run: only when the prompt, the drafting code or the evals changed.
+  changes:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      model: ${{ steps.filter.outputs.model }}
+    steps:
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            model:
+              - 'api/notedraft/**'
+              - 'evals/**'
+
+  evals:
+    needs: [api, changes] # don't spend model calls if the unit tests already fail
+    if: needs.changes.outputs.model == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45 # Groq runs cases one at a time and waits out rate limits
+    env:
+      MODEL_PROVIDER: ${{ vars.MODEL_PROVIDER || 'anthropic' }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked --project api
+      # run.py exits 1 below 90% on a full run, which fails this job (and the PR check).
+      # tee: show the table in the log AND keep it for the summary; pipefail (GitHub's default) keeps run.py's exit code.
+      - name: Run evals
+        run: uv run --project api python evals/run.py | tee eval-output.txt
+      - name: Score table on the run's summary page
+        if: always() # also when the evals failed: that's when you most want to see the table
+        run: |
+          echo "## Evals ($MODEL_PROVIDER)" >> "$GITHUB_STEP_SUMMARY"
+          echo '
