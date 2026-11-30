@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import { draftNote, type DraftState } from "./actions";
 import { NoteView } from "./note-view";
@@ -93,6 +94,11 @@ export function NoteForm({ credits }: { credits: number }) {
             }`}
           >
             {left} {left === 1 ? "credit" : "credits"} left
+            {left < 1 && (
+              <Link href="/billing" className="ml-2 font-semibold underline underline-offset-2">
+                Buy more
+              </Link>
+            )}
           </span>
           <button
             type="submit"

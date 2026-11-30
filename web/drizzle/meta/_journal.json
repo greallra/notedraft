@@ -8,6 +8,13 @@
       "when": 1795717960408,
       "tag": "0000_mighty_martin_li",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796051938273,
+      "tag": "0001_equal_vision",
+      "breakpoints": true
     }
   ]
 }

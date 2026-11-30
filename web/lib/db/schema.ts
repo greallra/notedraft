@@ -15,3 +15,16 @@ export const notes = pgTable("notes", {
   billingCode: text("billing_code").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+
+export const paymentEvents = pgTable("payment_events", {
+  id: text("id").primaryKey(), // the provider's event id: the primary key makes processing exactly-once
+  provider: text("provider").notNull(), // "mock" | "stripe"
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => users.id),
+  credits: integer("credits").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});

@@ -2,11 +2,15 @@
   "name": "web",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --test \"lib/**/*.test.ts\"",
+    "mock-webhook": "node --env-file=.env.local scripts/mock-webhook.ts",
+    "credits": "node --env-file=.env.local scripts/credits.ts"
   },
   "dependencies": {
     "@clerk/nextjs": "^7.10.9",

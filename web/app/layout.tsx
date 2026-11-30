@@ -43,6 +43,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <Link href="/notes" className="rounded-md px-3 py-1.5 font-medium text-muted hover:bg-raised hover:text-fg">
                     Notes
                   </Link>
+                  <Link href="/billing" className="rounded-md px-3 py-1.5 font-medium text-muted hover:bg-raised hover:text-fg">
+                    Billing
+                  </Link>
                   <UserButton />
                 </Show>
                 <Show when="signed-out">
