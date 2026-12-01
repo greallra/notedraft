@@ -77,11 +77,22 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked --project api
       # run.py exits 1 below 90% on a full run, which fails this job (and the PR check).
-      # tee: show the table in the log AND keep it for the summary; pipefail (GitHub's default) keeps run.py's exit code.
+      # tee shows the table in the log AND keeps it for the summary. `shell: bash` turns on pipefail, so the step
+      # still fails when run.py does (the default shell is plain `bash -e`, where tee's success would hide it).
       - name: Run evals
+        shell: bash
         run: uv run --project api python evals/run.py | tee eval-output.txt
       - name: Score table on the run's summary page
         if: always() # also when the evals failed: that's when you most want to see the table
         run: |
-          echo "## Evals ($MODEL_PROVIDER)" >> "$GITHUB_STEP_SUMMARY"
-          echo '
+          {
+            echo "## Evals ($MODEL_PROVIDER)"
+            echo '~~~'
+            cat eval-output.txt
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: evals/results/latest*.json

@@ -51,6 +51,7 @@ api/package/
 *.tfvars
 !*.tfvars.example
 crash.log
+tfplan
 # .terraform.lock.hcl is intentionally committed
 
 # --- Evals: keep latest.json for the README, ignore per-run files ---
