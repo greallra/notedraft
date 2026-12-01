@@ -53,7 +53,23 @@ export default function Home() {
           </div>
         </div>
 
-        <ol className="mt-20 grid gap-6 sm:grid-cols-3">
+        {/* Demo: a muted, looping MP4 rather than a GIF (268 KB vs 1.9 MB, and sharper).
+            muted + playsInline are what browsers require to autoplay; the poster shows until it starts. */}
+        <figure className="mt-16 overflow-hidden rounded-xl border border-line bg-surface shadow-2xl shadow-brand/10">
+          <video
+            src="/demo.mp4"
+            poster="/demo-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label="Demo: rough session notes are pasted in and NoteDraft returns a SOAP note, a data table and billing code 97153"
+            className="block aspect-[1440/776] w-full"
+          />
+        </figure>
+
+        <ol className="mt-16 grid gap-6 sm:grid-cols-3">
           {STEPS.map((step, i) => (
             <li key={step.title} className="rounded-xl border border-line bg-surface p-6">
               <span className="grid size-8 place-items-center rounded-full bg-brand/15 text-sm font-semibold text-brand-text ring-1 ring-brand/30">
