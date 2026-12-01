@@ -13,6 +13,9 @@ from mangum import Mangum
 
 from notedraft.draft import DraftError, draft_note
 from notedraft.schemas import DraftRequest
+from notedraft.secrets import load_secrets
+
+load_secrets()  # on Lambda: read the API keys from SSM, once per cold start (no-op locally)
 
 log = logging.getLogger("notedraft")
 logging.basicConfig(level=logging.INFO)
