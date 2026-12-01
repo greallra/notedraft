@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "notedraft": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--env-file",
+        "${CLAUDE_PROJECT_DIR:-.}/mcp/.env",
+        "${CLAUDE_PROJECT_DIR:-.}/mcp/server.py"
+      ]
+    }
+  }
+}
